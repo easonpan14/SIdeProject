@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>山嵐咖啡 Shanlan Coffee｜台中老宅自家烘焙咖啡館</title>
+  <meta name="description" content="山嵐咖啡位於台中老宅，提供自家烘焙單品咖啡、手作甜點與安靜的閱讀空間。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#4e3929"><!-- 手機瀏覽器網址列的顏色 -->
+
+  <!-- canonical：告訴搜尋引擎這一頁的正式網址 -->
+  <link rel="canonical" href="https://easonpan14.github.io/SIdeProject/shanlan-coffee/">
+
+  <!-- Open Graph：分享到 LINE / Facebook 時顯示的標題、說明、縮圖（網址必須是完整網址） -->
+  <meta property="og:url" content="https://easonpan14.github.io/SIdeProject/shanlan-coffee/">
+  <meta property="og:image" content="https://easonpan14.github.io/SIdeProject/shanlan-coffee/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="山嵐咖啡 Shanlan Coffee">
+  <meta property="og:title" content="山嵐咖啡｜台中老宅自家烘焙咖啡館">
+  <meta property="og:description" content="自家烘焙單品咖啡與手作甜點，在六十年的老屋裡，等你坐一個下午。">
+
+  <!-- 結構化資料：用 Google 看得懂的格式描述這家店（店名、營業時間、類型）
+       虛構品牌作品展示用，所以不填真實地址與電話 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "山嵐咖啡 Shanlan Coffee",
+    "description": "台中老宅自家烘焙咖啡館（虛構品牌，作品展示用）",
+    "servesCuisine": "咖啡、甜點",
+    "priceRange": "NT$100–200",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "台中市西區",
+      "addressCountry": "TW"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "10:00",
+      "closes": "18:00"
+    }]
+  }
+  </script>
+
+  <!-- Google Fonts：display=swap 讓文字先用系統字型顯示，避免白畫面 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 只載入標題用的襯線字型、一種粗細。內文改用系統內建中文字型（蘋方 / 微軟正黑體），
+       中文字型檔非常大，少載一套能明顯加快速度 -->
+  <!-- 非阻塞載入字型：先用 media="print"（瀏覽器不會等它），下載完再切成 all 套用。
+       這樣首屏不用等 Google 字型就能先畫出來，改善 FCP。noscript 給關掉 JS 的瀏覽器用 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+  </noscript>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 跳到主要內容：鍵盤使用者按第一下 Tab 就會出現，可略過導覽列 -->
+  <a href="#top" class="skip-link">跳到主要內容</a>
+
+  <!-- 1. Header：Logo + 導覽 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">山嵐咖啡</a>
+
+      <!-- 漢堡按鈕：只在手機版顯示。aria-expanded 告訴讀螢幕軟體選單是開還是關 -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+        <ul>
+          <li><a href="#news">最新消息</a></li>
+          <li><a href="#about">品牌故事</a></li>
+          <li><a href="#menu">菜單</a></li>
+          <li><a href="#gallery">空間</a></li>
+          <li><a href="#reviews">評價</a></li>
+          <li><a href="#info">營業資訊</a></li>
+          <li><a href="#contact" class="btn btn-small">預約</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 2. Hero：第一眼印象 + 行動呼籲 (CTA) -->
+    <section class="hero">
+      <!-- 首屏大圖用 <img> 而不是 CSS 背景：瀏覽器能更早發現並下載，Lighthouse 的 LCP 分數比較好
+           fetchpriority="high"：告訴瀏覽器這張最重要，優先下載。首屏圖不能用 lazy -->
+      <!-- srcset：準備三種寬度，瀏覽器依螢幕寬度自動挑最小但夠用的那張。手機下載 48KB 而不是 208KB -->
+      <img class="hero-bg" src="assets/img/hero-1200.jpg"
+           srcset="assets/img/hero-800.jpg 800w, assets/img/hero-1200.jpg 1200w, assets/img/hero.jpg 2000w"
+           sizes="100vw" alt="" width="2000" height="1333" fetchpriority="high">
+      <div class="container hero-inner">
+        <p class="eyebrow">Since 2019 · 台中老宅</p>
+        <h1 class="hero-title">一杯咖啡的時間，<br>讓城市慢下來。</h1>
+        <p class="hero-text">自家烘焙單品咖啡與手作甜點，在六十年的老屋裡，等你坐一個下午。</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn">預約座位</a>
+          <a href="#menu" class="btn btn-outline">看菜單</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5. 最新消息 -->
+    <section id="news" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">最新消息</h2>
+        <ul class="news-list">
+          <li>2026/11/15 - 冬季限定「黑糖熱拿鐵」上市，暖胃又暖心。</li>
+          <li>2026/10/25 - 週末音樂會活動，邀請在地樂團演出。</li>
+          <li>2026/09/30 - 新增「抹茶千層蛋糕」至甜點菜單。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 品牌故事 -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <!-- width / height：先告訴瀏覽器圖片比例，圖還沒載入就預留空間，畫面不會跳動（CLS） -->
+        <img class="about-img" src="assets/img/about.jpg" width="1200" height="800" loading="lazy"
+             alt="木板上擺著咖啡豆、咖啡粉、濾杯把手與一杯拉花拿鐵">
+        <div>
+          <h2 class="section-title">品牌故事</h2>
+          <p>山嵐咖啡始於兩位返鄉青年對老房子的不捨。我們保留了 1960 年代的磨石子地板與木窗框，把它變成一個能好好喝咖啡的地方。</p>
+          <p>每一支豆子都在店內小批次烘焙，從產地挑選到杯中風味，我們只做自己也想每天喝的咖啡。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 菜單 -->
+    <section id="menu" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">招牌菜單</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>山嵐特調</h3>
+            <p>深焙配方，帶有黑糖與可可尾韻，適合加奶。</p>
+            <p class="price">NT$ 140</p>
+          </article>
+          <article class="card">
+            <h3>衣索比亞 耶加雪菲</h3>
+            <p>淺焙手沖，柑橘與茉莉花香，明亮乾淨。</p>
+            <p class="price">NT$ 180</p>
+          </article>
+          <article class="card">
+            <h3>老宅檸檬塔</h3>
+            <p>每日手作，酸甜比例剛好，搭配淺焙咖啡最對味。</p>
+            <p class="price">NT$ 120</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 空間照片 -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <h2 class="section-title">空間一隅</h2>
+        <!-- 每張圖是 button：滑鼠點、鍵盤 Tab + Enter 都能打開燈箱 -->
+        <div class="gallery-grid">
+          <button class="gallery-item" type="button" data-caption="吧台">
+            <img src="assets/img/gallery-1.jpg" width="900" height="1200" loading="lazy"
+                 alt="明亮的吧台與牆上的菜單板，窗邊有高腳座位">
+          </button>
+          <button class="gallery-item" type="button" data-caption="座位區">
+            <img src="assets/img/gallery-2.jpg" width="800" height="1200" loading="lazy"
+                 alt="暖黃燈光下的座位區，紅磚牆邊有沙發座">
+          </button>
+          <button class="gallery-item" type="button" data-caption="烘豆機">
+            <img src="assets/img/gallery-3.jpg" width="1200" height="800" loading="lazy"
+                 alt="烘豆機冷卻盤中剛烘好的咖啡豆">
+          </button>
+          <button class="gallery-item" type="button" data-caption="手沖咖啡">
+            <img src="assets/img/gallery-4.jpg" width="1200" height="800" loading="lazy"
+                 alt="用細口壺注水進玻璃手沖壺">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 顧客評價（作品集用範例內容） -->
+    <section id="reviews" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">客人怎麼說</h2>
+        <p class="note">＊以下為作品展示用之範例評價</p>
+        <div class="card-grid">
+          <blockquote class="card quote">
+            <p>「耶加雪菲的花香很明顯，店裡很安靜，適合帶書來。」</p>
+            <footer>— 範例顧客 A</footer>
+          </blockquote>
+          <blockquote class="card quote">
+            <p>「老房子保留得很用心，檸檬塔是必點。」</p>
+            <footer>— 範例顧客 B</footer>
+          </blockquote>
+          <blockquote class="card quote">
+            <p>「老闆會依口味推薦豆子，買了一包回家自己沖。」</p>
+            <footer>— 範例顧客 C</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 營業資訊 -->
+    <section id="info" class="section">
+      <div class="container info-grid">
+        <div>
+          <h2 class="section-title">營業資訊</h2>
+          <dl class="info-list">
+            <dt>營業時間</dt>
+            <dd>週三至週日 10:00 – 18:00（週一、二公休）</dd>
+            <dt>地址</dt>
+            <dd>台中市西區（虛構地址，作品展示用）</dd>
+            <dt>電話</dt>
+            <dd>04-0000-0000（示意）</dd>
+          </dl>
+        </div>
+        <!-- 地圖「門面」（facade）：先顯示一顆按鈕，使用者點了才載入 Google 地圖。
+             Google 地圖 iframe 很重，還會帶入第三方 cookie 和主控台錯誤，
+             延後載入可以同時改善 Lighthouse 的 Performance 與 Best Practices。
+             虛構品牌只顯示行政區，不指向真實店家 -->
+        <div class="map-frame" data-map-src="https://maps.google.com/maps?q=%E5%8F%B0%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80&z=14&output=embed">
+          <button class="map-load" type="button">
+            <span class="map-load-icon" aria-hidden="true">📍</span>
+            <span>顯示 Google 地圖</span>
+            <span class="map-load-note">台中市西區</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 聯絡／預約表單（階段 4 會接上驗證與 Formspree） -->
+    <section id="contact" class="section section-alt">
+      <div class="container narrow">
+        <h2 class="section-title">預約座位</h2>
+        <p class="form-intro">週三至週日 10:00 – 18:00 開放預約，送出後我們會在一個工作天內以 Email 回覆確認。</p>
+
+        <!-- novalidate：關掉瀏覽器預設的英文/系統提示泡泡，改用 JS 顯示統一的中文錯誤訊息 -->
+        <form class="contact-form" id="booking-form" action="https://formspree.io/f/xrpqrwak" method="POST" novalidate>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">姓名 <span class="required" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="30"
+                     aria-describedby="name-error">
+              <p class="field-error" id="name-error"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="phone">手機 <span class="required" aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" required
+                     pattern="09\d{8}" placeholder="0912345678" aria-describedby="phone-error">
+              <p class="field-error" id="phone-error"></p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required
+                   aria-describedby="email-error">
+            <p class="field-error" id="email-error"></p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="date">預約日期 <span class="required" aria-hidden="true">*</span></label>
+              <input id="date" name="date" type="date" required aria-describedby="date-hint date-error">
+              <p class="field-hint" id="date-hint">週一、週二公休</p>
+              <p class="field-error" id="date-error"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="time">時段 <span class="required" aria-hidden="true">*</span></label>
+              <select id="time" name="time" required aria-describedby="time-error">
+                <option value="">請選擇</option>
+                <option>10:00 – 12:00</option>
+                <option>12:00 – 14:00</option>
+                <option>14:00 – 16:00</option>
+                <option>16:00 – 18:00</option>
+              </select>
+              <p class="field-error" id="time-error"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="guests">人數 <span class="required" aria-hidden="true">*</span></label>
+              <select id="guests" name="guests" required aria-describedby="guests-error">
+                <option value="">請選擇</option>
+                <option>1 位</option>
+                <option>2 位</option>
+                <option>3 位</option>
+                <option>4 位</option>
+                <option>5 位</option>
+                <option>6 位</option>
+              </select>
+              <p class="field-error" id="guests-error"></p>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message">備註</label>
+            <textarea id="message" name="message" rows="4" maxlength="300"
+                      placeholder="例如：需要插座座位、有小孩同行"></textarea>
+          </div>
+
+          <!-- 防垃圾訊息「蜜罐」：真人看不到這欄，機器人會亂填。有值的話 Formspree 會自動擋掉 -->
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">請勿填寫</label>
+            <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button type="submit" class="btn">送出預約</button>
+
+          <!-- aria-live：內容一改變，讀螢幕軟體就會唸出來 -->
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>山嵐咖啡 Shanlan Coffee · 虛構品牌，僅供作品展示</p>
+      <p>&copy; <span id="year">2026</span> Shanlan Coffee</p>
+    </div>
+  </footer>
+
+  <!-- 燈箱：<dialog> 是瀏覽器內建的彈出視窗，自帶 Esc 關閉與焦點管理 -->
+  <dialog class="lightbox" aria-label="放大檢視">
+    <button class="lightbox-close" type="button" aria-label="關閉">&times;</button>
+    <figure class="lightbox-figure">
+      <div class="lightbox-media"></div>
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <!-- defer：HTML 解析完才執行，不卡住畫面 -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

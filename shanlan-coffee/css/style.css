@@ -1,0 +1,610 @@
+/* ==========================================================
+   山嵐咖啡 — 樣式表
+   寫法：mobile-first（先寫手機版，再用 min-width 往大螢幕加）
+   ========================================================== */
+
+/* ---------- 1. 設計 token：整站的顏色、字型、間距都從這裡改 ---------- */
+:root {
+  --color-primary: #3e5040;      /* 主色：咖啡棕 */
+  --color-primary-dark: #4e3929;
+  --color-accent: #5a6b4e;       /* 輔色：山嵐綠 */
+  --color-bg: #fbf8f3;           /* 背景：米白 */
+  --color-bg-alt: #f2ebe0;       /* 交錯區塊背景 */
+  --color-text: #2b2420;
+  --color-muted: #6e645c;
+
+  /* 內文用系統字型：Mac/iPhone 是蘋方，Windows 是微軟正黑體，不需下載 */
+  --font-body: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-heading: "Noto Serif TC", serif;
+
+  --radius: 12px;
+  --space: 1rem;
+  --container: 1120px;
+}
+
+/* ---------- 2. 基礎重設 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px; /* 點錨點時，避開固定的 header */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.8;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.3;
+  margin: 0 0 var(--space);
+}
+
+p { margin: 0 0 var(--space); }
+
+a { color: var(--color-primary); }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 鍵盤操作時的焦點外框（滑鼠點擊不會出現） */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 跳到主要內容：平常藏在畫面上方，取得焦點時滑下來 */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 8px 8px;
+  color: #fff;
+  background: var(--color-primary-dark);
+  transition: top 0.2s;
+}
+
+.skip-link:focus { top: 0; }
+
+/* ---------- 3. 共用元件 ---------- */
+.container {
+  width: min(100% - 2rem, var(--container));
+  margin-inline: auto;
+}
+
+.narrow { max-width: 640px; }
+
+.section { padding: 4rem 0; }
+.section-alt { background: var(--color-bg-alt); }
+
+.section-title {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--color-primary-dark);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background: #fff;
+  color: var(--color-primary-dark);
+  border-color: #fff;
+}
+
+.btn-small { padding: 0.4rem 1rem; }
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(251, 248, 243, 0.95);
+  border-bottom: 1px solid #e6ddd0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-primary-dark);
+}
+
+/* --- 漢堡按鈕：三條線。中間一條是 span，上下兩條用 ::before / ::after 畫 --- */
+.nav-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;               /* 44px：手指好點的最小尺寸 */
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-toggle-bar,
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-primary-dark);
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.nav-toggle-bar { position: relative; }
+
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-bar::before { top: -7px; }
+.nav-toggle-bar::after  { top: 7px; }
+
+/* 選單打開時：中間線消失，上下兩條轉成 X */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::after  { transform: translateY(-7px) rotate(-45deg); }
+
+/* --- 手機版導覽：預設隱藏，從 header 下方展開 --- */
+.site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;                  /* 貼在 header 正下方 */
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background: var(--color-bg);
+  border-bottom: 1px solid #e6ddd0;
+  box-shadow: 0 8px 16px rgba(43, 36, 32, 0.08);
+}
+
+.site-nav.is-open { display: block; }   /* JS 加上 is-open 就顯示 */
+
+.site-nav ul {
+  display: flex;
+  flex-direction: column;     /* 手機：直排 */
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a:not(.btn) {
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.site-nav a:not(.btn):hover { color: var(--color-primary); }
+
+/* 捲動高亮：JS 會把目前所在區塊的連結加上 is-active */
+.site-nav a.is-active:not(.btn) {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;          /* 讓下面的 z-index: -1 只在 hero 裡面排序 */
+  display: grid;
+  align-items: center;
+  min-height: 80vh;
+  padding: 4rem 0;
+  color: #fff;
+  background: #2b2420;         /* 圖片載入前的底色 */
+}
+
+/* 背景照片：鋪滿整個 hero，比例不合時自動裁切 */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 深色遮罩：讓白字在任何照片上都看得清楚 */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(43, 36, 32, 0.8), rgba(43, 36, 32, 0.4));
+}
+
+.eyebrow {
+  letter-spacing: 0.15em;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.hero-title { font-size: clamp(2rem, 7vw, 3.5rem); }
+
+.hero-text {
+  max-width: 34em;
+  font-size: 1.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* ---------- 6. 各區塊排版 ---------- */
+.about-grid,
+.info-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.card-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.card {
+  margin: 0;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(43, 36, 32, 0.06);
+}
+
+.price {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.quote footer { color: var(--color-muted); }
+
+.note {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.info-list dt {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.info-list dd { margin: 0 0 1rem; }
+
+/* 地圖：iframe 預設沒有比例，用外框鎖住 4:3 */
+.map-frame {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-bg-alt);   /* 地圖載入前的底色 */
+}
+
+/* 地圖載入按鈕：鋪滿整個地圖框 */
+.map-load {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  height: 100%;
+  border: 2px dashed #c9bba8;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 500;
+  color: var(--color-primary-dark);
+  background: var(--color-bg-alt);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.map-load:hover,
+.map-load:focus-visible { background: #e9dfd0; }
+
+.map-load-icon { font-size: 2rem; }
+
+.map-load-note {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- 7. 表單 ---------- */
+.form-intro { color: var(--color-muted); }
+
+.contact-form {
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* 一列多欄：手機直排，平板以上並排（見 768px 斷點） */
+.form-row {
+  display: grid;
+  gap: 0 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-field label { font-weight: 500; }
+
+.required { color: #b3261e; }
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d4c7b6;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--color-text);
+  background: #fff;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* 驗證失敗的欄位：JS 會加上 aria-invalid="true" */
+.contact-form [aria-invalid="true"] {
+  border-color: #b3261e;
+  background: #fdf4f3;
+}
+
+.field-hint,
+.field-error {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.field-hint { color: var(--color-muted); }
+
+.field-error { color: #b3261e; }
+.field-error:empty { display: none; }  /* 沒錯誤時不佔空間 */
+
+/* 蜜罐欄位：移出畫面外（不用 display:none，部分機器人會跳過隱藏欄位） */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form .btn { justify-self: start; }
+
+.contact-form .btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.form-status {
+  margin: 0.5rem 0 0;
+  font-weight: 500;
+}
+
+.form-status:empty { display: none; }
+.form-status.is-success { color: var(--color-accent); }
+.form-status.is-error { color: #b3261e; }
+
+/* ---------- 8. Footer ---------- */
+.site-footer {
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #e6ddd0;
+  background: var(--color-primary-dark);
+}
+
+.site-footer p { margin: 0.25rem 0; }
+
+/* ---------- 8.5 階段 3：互動效果 ---------- */
+
+/* 最新消息列表 */
+.news-list {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+/* 進場淡入：JS 先加 reveal（隱藏），進入畫面再加 is-visible（顯示）
+   沒有 JS 時不會有 reveal，內容照常顯示，不會整頁空白 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 使用者在系統設定「減少動態效果」時，關掉動畫（無障礙） */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* 相簿按鈕：去掉按鈕預設外觀，只留圖片 */
+.gallery-item {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;            /* 直式照片也裁成 4:3，格子才整齊 */
+  transition: transform 0.3s;
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-visible img {
+  transform: scale(1.05);
+}
+
+.about-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.gallery-item:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* 燈箱 */
+.lightbox {
+  width: min(90vw, 900px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.lightbox::backdrop { background: rgba(0, 0, 0, 0.75); }  /* 背後的半透明黑幕 */
+
+.lightbox-figure { margin: 0; }
+
+/* 燈箱裡顯示完整照片，不裁切 */
+.lightbox-media img {
+  width: 100%;
+  max-height: 80vh;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #000;
+  transform: none;
+}
+
+.lightbox-caption {
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+/* ---------- 9. 斷點：平板 768px 以上 ---------- */
+@media (min-width: 768px) {
+  /* 平板以上：藏起漢堡，導覽恢復成橫排、跟 Logo 同一列 */
+  .nav-toggle { display: none; }
+
+  .site-nav {
+    display: block;
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .site-nav ul {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .card-grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* 表單：同一列的欄位並排，欄數自動依子元素數量分配 */
+  .form-row { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .about-grid,
+  .info-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- 10. 斷點：桌機 1024px 以上 ---------- */
+@media (min-width: 1024px) {
+  .section { padding: 6rem 0; }
+  .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+}
