@@ -1,0 +1,62 @@
+---
+// 頁面底部的行動呼籲橫幅：引導訪客聯絡。多頁共用
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = '有新的計畫嗎？',
+  text = '不論是剛起步的品牌，或想重新整理形象的老店，都歡迎聊聊。',
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2 class="cta-title">{title}</h2>
+      <p class="cta-text">{text}</p>
+    </div>
+    <a href={url('contact/')} class="btn cta-btn">聯絡我們 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    padding-block: clamp(3rem, 8vw, 5rem);
+    color: var(--color-bg);
+    background: var(--color-accent-dark);
+  }
+
+  .cta-inner {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .cta-title { font-size: var(--text-xl); }
+
+  .cta-text {
+    margin: 0;
+    color: #f0e2dc;
+  }
+
+  /* 深色底上的按鈕：反白 */
+  .cta-btn {
+    justify-self: start;
+    color: var(--color-ink);
+    background: var(--color-bg);
+    border-color: var(--color-bg);
+  }
+
+  .cta-btn:hover,
+  .cta-btn:focus-visible {
+    color: var(--color-bg);
+    background: transparent;
+  }
+
+  @media (min-width: 768px) {
+    .cta-inner { grid-template-columns: 1fr auto; }
+  }
+</style>

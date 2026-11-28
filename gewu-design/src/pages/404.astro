@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="找不到頁面">
+  <PageHeader eyebrow="404" title="找不到這個頁面" lead="網址可能打錯了，或頁面已經移除。" />
+  <section class="section">
+    <div class="container">
+      <a href={url()} class="btn">回到首頁</a>
+    </div>
+  </section>
+</BaseLayout>

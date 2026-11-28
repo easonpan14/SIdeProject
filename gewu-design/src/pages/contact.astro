@@ -1,0 +1,352 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import site from '../data/site.json';
+import services from '../data/services.json';
+
+const lead = '告訴我們你的計畫，我們會在兩個工作天內回覆。';
+---
+
+<BaseLayout title="聯絡我們" description={lead}>
+  <PageHeader eyebrow="Contact" title="聯絡我們" lead={lead} />
+
+  <section class="section">
+    <div class="container contact-grid">
+
+      <!-- 聯絡資訊 -->
+      <aside class="contact-info">
+        <h2 class="visually-hidden">聯絡資訊</h2>
+        <dl>
+          <dt>Email</dt>
+          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          <dt>電話</dt>
+          <dd>{site.phone}</dd>
+          <dt>地址</dt>
+          <dd>{site.address}</dd>
+          <dt>營業時間</dt>
+          <dd>{site.hours}</dd>
+        </dl>
+      </aside>
+
+      <!-- 詢問表單：送出網址在 site.json 的 formEndpoint。
+           還是 YOUR_FORM_ID 時為展示模式，不會真的送出 -->
+      <form class="contact-form" id="inquiry-form" action={site.formEndpoint} method="POST" novalidate>
+        <h2 class="form-title">專案詢問</h2>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">姓名 <span class="required" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="40" aria-describedby="name-error">
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <div class="form-field">
+            <label for="company">公司 / 品牌名稱</label>
+            <input id="company" name="company" type="text" autocomplete="organization" maxlength="60">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
+        </div>
+
+        <!-- 服務類型：fieldset + legend，讀螢幕軟體會把整組選項念成一個問題 -->
+        <fieldset class="form-field" aria-describedby="service-error">
+          <legend>需要的服務 <span class="required" aria-hidden="true">*</span>（可複選）</legend>
+          <div class="choice-group">
+            {services.items.map((item) => (
+              <label class="choice">
+                <input type="checkbox" name="service" value={item.title}>
+                <span>{item.title}</span>
+              </label>
+            ))}
+            <label class="choice">
+              <input type="checkbox" name="service" value="其他 / 還不確定">
+              <span>其他 / 還不確定</span>
+            </label>
+          </div>
+          <p class="field-error" id="service-error"></p>
+        </fieldset>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="budget">預算範圍</label>
+            <select id="budget" name="budget">
+              <option value="">尚未決定</option>
+              <option>10 萬以下</option>
+              <option>10 – 30 萬</option>
+              <option>30 – 60 萬</option>
+              <option>60 萬以上</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="timeline">希望完成時間</label>
+            <select id="timeline" name="timeline">
+              <option value="">尚未決定</option>
+              <option>1 個月內</option>
+              <option>1 – 3 個月</option>
+              <option>3 個月以上</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="message">專案說明 <span class="required" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="6" required minlength="20" maxlength="2000"
+                    placeholder="例如：品牌現況、想解決的問題、參考風格" aria-describedby="message-hint message-error"></textarea>
+          <p class="field-hint" id="message-hint">至少 20 字，寫得越具體，我們越能準確估價。</p>
+          <p class="field-error" id="message-error"></p>
+        </div>
+
+        <!-- 蜜罐：擋垃圾訊息 -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">請勿填寫</label>
+          <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn">送出詢問</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .contact-info dt {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+  }
+
+  .contact-info dd { margin: 0 0 1.5rem; }
+
+  .contact-form {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+  }
+
+  .form-title { font-size: var(--text-xl); }
+
+  .form-row {
+    display: grid;
+    gap: 0 1.25rem;
+  }
+
+  .form-field {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .form-field label,
+  .form-field legend {
+    padding: 0;
+    font-weight: 700;
+  }
+
+  .required { color: var(--color-accent); }
+
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    font: inherit;
+    color: var(--color-ink);
+    background: var(--color-bg);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 1px;
+  }
+
+  [aria-invalid="true"] {
+    border-color: var(--color-accent) !important;
+  }
+
+  .choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  /* 勾選框做成「標籤按鈕」樣式 */
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 500 !important;
+  }
+
+  .choice:has(input:checked) {
+    border-color: var(--color-ink);
+    background: var(--color-bg);
+  }
+
+  .choice input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-ink);
+  }
+
+  .field-hint,
+  .field-error {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .field-hint { color: var(--color-muted); }
+  .field-error { color: var(--color-accent); font-weight: 700; }
+  .field-error:empty { display: none; }
+
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .form-status {
+    margin: 1rem 0 0;
+    font-weight: 700;
+  }
+
+  .form-status:empty { display: none; }
+  .form-status.is-success { color: #2f6b3a; }
+  .form-status.is-error { color: var(--color-accent); }
+
+  @media (min-width: 768px) {
+    .form-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-grid { grid-template-columns: 1fr 2fr; }
+  }
+</style>
+
+<script>
+  // 表單驗證與送出：和作品 #1 同樣的做法，改寫成 TypeScript
+  const form = document.getElementById('inquiry-form') as HTMLFormElement;
+  const statusEl = form.querySelector('.form-status') as HTMLElement;
+  const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+  const isDemoMode = form.action.includes('YOUR_FORM_ID');
+
+  type Rule = () => string;
+
+  // 每個欄位的檢查：回傳錯誤訊息，沒錯回傳空字串
+  const rules: Record<string, Rule> = {
+    name: () => (form.elements.namedItem('name') as HTMLInputElement).value.trim() ? '' : '請填寫姓名',
+    email: () => {
+      const value = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+      if (!value) return '請填寫 Email';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '' : 'Email 格式不正確';
+    },
+    service: () => form.querySelectorAll('input[name="service"]:checked').length ? '' : '請至少選擇一項服務',
+    message: () => {
+      const length = (form.elements.namedItem('message') as HTMLTextAreaElement).value.trim().length;
+      if (!length) return '請簡單說明你的專案';
+      return length < 20 ? `至少 20 字，目前 ${length} 字` : '';
+    },
+  };
+
+  // 欄位名稱對應到要標紅框的元素
+  const fieldEl = (name: string): HTMLElement =>
+    name === 'service' ? form.querySelector('fieldset') as HTMLElement : form.elements.namedItem(name) as HTMLElement;
+
+  function validate(name: string): boolean {
+    const message = rules[name]();
+    document.getElementById(`${name}-error`)!.textContent = message;
+    const el = fieldEl(name);
+    if (message) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
+    return !message;
+  }
+
+  let hasTriedSubmit = false;
+
+  form.addEventListener('input', (event) => {
+    const name = (event.target as HTMLInputElement).name;
+    if (hasTriedSubmit && rules[name]) validate(name);
+  });
+
+  function setStatus(message: string, type: '' | 'success' | 'error') {
+    statusEl.textContent = message;
+    statusEl.className = `form-status${type ? ` is-${type}` : ''}`;
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    hasTriedSubmit = true;
+
+    // 每個欄位都檢查一次，讓所有錯誤同時顯示；再找出第一個錯的欄位
+    const names = Object.keys(rules);
+    const results = names.map(validate);
+    const firstInvalid = names[results.indexOf(false)];
+
+    if (firstInvalid) {
+      setStatus('有欄位需要修正，請檢查提示。', 'error');
+      const el = fieldEl(firstInvalid);
+      (el.tagName === 'FIELDSET' ? el.querySelector('input') as HTMLElement : el).focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送出中…';
+    setStatus('', '');
+
+    try {
+      if (isDemoMode) {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+      } else {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      }
+      form.reset();
+      hasTriedSubmit = false;
+      setStatus(
+        isDemoMode
+          ? '（展示模式）已送出！實際上線後會寄到工作室信箱。'
+          : '已收到你的詢問，我們會在兩個工作天內回覆。',
+        'success'
+      );
+    } catch (error) {
+      console.error('[inquiry-form]', error);
+      setStatus('送出失敗，請稍後再試，或直接寫信給我們。', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '送出詢問';
+    }
+  });
+</script>

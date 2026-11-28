@@ -1,0 +1,50 @@
+---
+// 合作流程：編號步驟。資料來自 src/data/about.json
+import about from '../data/about.json';
+---
+
+<ol class="process">
+  {about.process.map((step, index) => (
+    <li class="process-step">
+      <span class="process-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <h3 class="process-title">{step.title}</h3>
+      <p>{step.text}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .process {
+    display: grid;
+    gap: 2rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+
+  .process-step {
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .process-num {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+  }
+
+  .process-title { font-size: var(--text-lg); }
+
+  .process-step p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 768px) {
+    .process { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

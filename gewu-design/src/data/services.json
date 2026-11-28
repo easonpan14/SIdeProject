@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "id": "branding",
+      "title": "品牌識別設計",
+      "titleEn": "Brand Identity",
+      "summary": "從品牌策略出發，設計標誌、色彩、字體與應用規範，讓品牌在每個接觸點都說同一種語言。",
+      "deliverables": ["品牌策略與定位", "標誌設計", "色彩與字體系統", "名片、信封等基本應用", "品牌使用規範手冊"],
+      "duration": "6 – 10 週",
+      "priceFrom": "NT$ 120,000 起"
+    },
+    {
+      "id": "packaging",
+      "title": "包裝設計",
+      "titleEn": "Packaging",
+      "summary": "兼顧貨架上的辨識度與開箱體驗，從結構、材質到印刷工法，陪你把產品送到顧客手上。",
+      "deliverables": ["包裝結構與材質建議", "外盒與標籤設計", "系列化包裝規劃", "印刷打樣與監印"],
+      "duration": "4 – 8 週",
+      "priceFrom": "NT$ 60,000 起"
+    },
+    {
+      "id": "space",
+      "title": "商業空間設計",
+      "titleEn": "Retail & Space",
+      "summary": "把品牌延伸到實體空間。店面、展位與辦公室的動線、材質與指標系統，一次整合規劃。",
+      "deliverables": ["空間概念與動線規劃", "材質與燈光計畫", "指標與招牌系統", "施工圖與現場監造"],
+      "duration": "8 – 16 週",
+      "priceFrom": "依坪數報價"
+    }
+  ]
+}

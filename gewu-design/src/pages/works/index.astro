@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getWorks } from '../../lib/content';
+import { workCategories } from '../../content.config';
+
+const works = await getWorks();
+const lead = '近期完成的品牌、包裝與空間設計案例。';
+---
+
+<BaseLayout title="作品" description={lead}>
+  <PageHeader eyebrow="Works" title="作品" lead={lead} />
+
+  <section class="section">
+    <div class="container">
+      <!-- 分類篩選：沒有 JS 時按鈕會隱藏，所有作品照常顯示 -->
+      <div class="filters" role="group" aria-label="依分類篩選作品" hidden>
+        <button type="button" class="filter" aria-pressed="true" data-filter="all">全部</button>
+        {workCategories.map((category) => (
+          <button type="button" class="filter" aria-pressed="false" data-filter={category}>{category}</button>
+        ))}
+      </div>
+
+      <div class="work-grid">
+        {works.map((work, index) => <WorkCard work={work} priority={index < 2} />)}
+      </div>
+
+      <p class="filter-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .filters[hidden] { display: none; }
+
+  .filter {
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--color-ink);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  /* aria-pressed：按鈕的「按下」狀態，讀螢幕軟體會念出「已按下」 */
+  .filter[aria-pressed="true"] {
+    color: var(--color-bg);
+    background: var(--color-ink);
+  }
+
+  .work-grid {
+    display: grid;
+    gap: 3rem 2rem;
+  }
+
+  .filter-status {
+    margin-top: 2rem;
+    color: var(--color-muted);
+  }
+
+  .filter-status:empty { display: none; }
+
+  @media (min-width: 768px) {
+    .work-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .work-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+
+<script>
+  const group = document.querySelector<HTMLElement>('.filters');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const cards = document.querySelectorAll<HTMLElement>('.work-card');
+  const status = document.querySelector<HTMLElement>('.filter-status');
+
+  if (group && status) {
+    group.hidden = false; // 有 JS 才顯示篩選按鈕
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+
+        let shown = 0;
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+
+        status.textContent = shown ? `顯示 ${shown} 件作品` : '這個分類目前還沒有作品';
+      });
+    });
+  }
+</script>

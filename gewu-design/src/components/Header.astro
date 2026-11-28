@@ -1,0 +1,199 @@
+---
+// 頁首：Logo + 導覽列。所有頁面共用，改這裡就全站一起改
+import site from '../data/site.json';
+import { url } from '../lib/url';
+
+// 導覽項目。新增頁面時在這裡加一行
+const navItems = [
+  { label: '關於', href: 'about/' },
+  { label: '服務', href: 'services/' },
+  { label: '作品', href: 'works/' },
+  { label: '消息', href: 'news/' },
+];
+
+// 目前所在頁面：用來標示導覽列「你在這裡」
+const current = Astro.url.pathname;
+const isActive = (href: string) => current.startsWith(url(href));
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={url()} class="logo">
+      {site.name}<span class="logo-en">{site.nameEn}</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+      <span class="nav-toggle-bar"></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="主要導覽">
+      <ul>
+        {navItems.map((item) => (
+          <li>
+            <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li><a href={url('contact/')} class="btn nav-cta">聯絡我們</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* 元件裡的 <style> 只會作用在這個元件，不會影響其他地方 */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(244, 241, 234, 0.95);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-height);
+  }
+
+  .logo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+
+  .logo-en {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* 漢堡按鈕 */
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .nav-toggle-bar,
+  .nav-toggle-bar::before,
+  .nav-toggle-bar::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-ink);
+    transition: transform 0.25s, background 0.25s;
+  }
+
+  .nav-toggle-bar { position: relative; }
+
+  .nav-toggle-bar::before,
+  .nav-toggle-bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .nav-toggle-bar::before { top: -7px; }
+  .nav-toggle-bar::after { top: 7px; }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar { background: transparent; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar::after { transform: translateY(-7px) rotate(-45deg); }
+
+  /* 手機版選單 */
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .site-nav.is-open { display: block; }
+
+  .site-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a:not(.btn) {
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  /* 目前頁面：底線標示 */
+  .site-nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .site-nav a:not(.btn):hover { color: var(--color-accent); }
+
+  .nav-cta { justify-content: center; }
+
+  /* 平板以上：橫排 */
+  @media (min-width: 768px) {
+    .nav-toggle { display: none; }
+
+    .site-nav {
+      display: block;
+      position: static;
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+
+    .site-nav ul {
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-cta { padding: 0.6rem 1.25rem; }
+  }
+</style>
+
+<script>
+  // 元件裡的 <script> 會被 Astro 打包成一個 JS 檔，自動加上 type="module"（等同 defer）
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+
+  if (toggle && nav) {
+    const setMenu = (open: boolean) => {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+    };
+
+    toggle.addEventListener('click', () => {
+      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setMenu(false);
+    });
+  }
+</script>

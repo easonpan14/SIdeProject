@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import site from '../data/site.json';
+import services from '../data/services.json';
+import WorkCard from '../components/WorkCard.astro';
+import NewsList from '../components/NewsList.astro';
+import { getWorks, getNews } from '../lib/content';
+import { url } from '../lib/url';
+
+// 精選作品：勾選 featured 的作品取最新 3 件；最新消息取 3 則
+const featuredWorks = (await getWorks()).filter((w) => w.data.featured).slice(0, 3);
+const latestNews = (await getNews()).slice(0, 3);
+---
+
+<BaseLayout>
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Brand & Space Design Studio</span>
+      <h1 class="hero-title">{site.tagline}</h1>
+      <p class="lead">{site.description}</p>
+      <div class="hero-actions">
+        <a href={url('works/')} class="btn">看作品</a>
+        <a href={url('contact/')} class="btn btn-outline">聯絡我們</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服務摘要：資料和服務頁共用 services.json，改一次兩頁都更新 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Services</span>
+          <h2 class="section-title">我們做什麼</h2>
+        </div>
+        <a href={url('services/')} class="text-link">所有服務 <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="service-grid">
+        {services.items.map((item, index) => (
+          <a href={url(`services/#${item.id}`)} class="service-card">
+            <span class="service-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p class="service-en">{item.titleEn}</p>
+            <p>{item.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 精選作品：在作品檔案勾選 featured 就會出現在這裡 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Selected Works</span>
+          <h2 class="section-title">精選作品</h2>
+        </div>
+        <a href={url('works/')} class="text-link">所有作品 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="work-grid">
+        {featuredWorks.map((work) => <WorkCard work={work} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作流程 -->
+  <section class="section section-alt">
+    <div class="container">
+      <span class="eyebrow">Process</span>
+      <h2 class="section-title">合作流程</h2>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <!-- 最新消息 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">News</span>
+          <h2 class="section-title">最新消息</h2>
+        </div>
+        <a href={url('news/')} class="text-link">所有消息 <span aria-hidden="true">→</span></a>
+      </div>
+      <NewsList items={latestNews} />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(5rem, 16vw, 12rem) clamp(4rem, 10vw, 8rem);
+  }
+
+  .hero-title {
+    max-width: 12em;
+    font-size: var(--text-display);
+    line-height: 1.15;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-head .section-title { margin: 0; }
+
+  .text-link {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 6px;
+  }
+
+  .service-grid {
+    display: grid;
+    gap: 1px;                         /* 用 1px 間隙 + 底色，做出細格線 */
+    background: var(--color-line);
+    border: 1px solid var(--color-line);
+  }
+
+  .service-card {
+    display: block;
+    padding: 2rem;
+    text-decoration: none;
+    background: var(--color-surface);
+    transition: background 0.2s;
+  }
+
+  .service-card:hover,
+  .service-card:focus-visible { background: var(--color-bg); }
+
+  .service-card p:last-child {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .service-num {
+    display: block;
+    margin-bottom: 2.5rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .service-card h3 {
+    margin-bottom: 0.25rem;
+    font-size: var(--text-lg);
+  }
+
+  .service-en {
+    margin-bottom: 1rem;
+    font-size: var(--text-sm);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .work-grid {
+    display: grid;
+    gap: 3rem 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .service-grid,
+    .work-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

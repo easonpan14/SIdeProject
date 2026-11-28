@@ -1,0 +1,105 @@
+---
+// 頁尾：聯絡資訊與社群連結。資料來自 src/data/site.json（之後客戶可在後台修改）
+import site from '../data/site.json';
+import { url } from '../lib/url';
+
+const year = new Date().getFullYear(); // 建置時的年份
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-name">{site.name} <span>{site.nameEn}</span></p>
+      <p class="footer-tagline">{site.tagline}</p>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">聯絡</h2>
+      <ul class="footer-list">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>{site.phone}</li>
+        <li>{site.address}</li>
+        <li>{site.hours}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">追蹤</h2>
+      <ul class="footer-list">
+        <li><a href={site.social.instagram} rel="noopener" target="_blank">Instagram<span class="visually-hidden">（另開新視窗）</span></a></li>
+        <li><a href={site.social.behance} rel="noopener" target="_blank">Behance<span class="visually-hidden">（另開新視窗）</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {year} {site.nameEn} · 虛構品牌，僅供作品展示</p>
+    <a href={url()}>回到首頁</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: 4rem;
+    color: #d9d3c7;
+    background: var(--color-ink);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .footer-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-bg);
+  }
+
+  .footer-name span {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #a8a297;
+  }
+
+  .footer-tagline { color: #a8a297; }
+
+  .footer-heading {
+    margin-bottom: 0.75rem;
+    font-size: var(--text-sm);
+    letter-spacing: 0.2em;
+    color: var(--color-bg);
+  }
+
+  .footer-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  .footer-list li { margin-bottom: 0.35rem; }
+
+  .footer-list a:hover { color: var(--color-bg); }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid #3a3935;
+    font-size: var(--text-sm);
+    color: #a8a297;
+  }
+
+  .footer-bottom p { margin: 0; }
+
+  @media (min-width: 768px) {
+    .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+  }
+</style>

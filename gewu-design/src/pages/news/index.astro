@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import NewsList from '../../components/NewsList.astro';
+import { getNews } from '../../lib/content';
+
+const news = await getNews();
+const lead = '工作室動態、得獎與活動資訊。';
+---
+
+<BaseLayout title="最新消息" description={lead}>
+  <PageHeader eyebrow="News" title="最新消息" lead={lead} />
+  <section class="section">
+    <div class="container">
+      <NewsList items={news} />
+    </div>
+  </section>
+</BaseLayout>

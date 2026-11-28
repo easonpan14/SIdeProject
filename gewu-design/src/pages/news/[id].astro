@@ -1,0 +1,88 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNews, formatDate } from '../../lib/content';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { title, date, summary, tag } = item.data;
+const { Content } = await render(item);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="container article">
+    <a href={url('news/')} class="back-link"><span aria-hidden="true">←</span> 所有消息</a>
+    <p class="article-meta">
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+      <span class="article-tag">{tag}</span>
+    </p>
+    <h1 class="article-title">{title}</h1>
+    <div class="article-body">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    max-width: 720px;
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .back-link:hover { color: var(--color-accent); }
+
+  .article-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .article-tag {
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .article-title {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: var(--text-2xl);
+  }
+
+  .article-body { margin-top: 2rem; }
+
+  .article-body :global(h2) {
+    margin-top: 2.5rem;
+    font-size: var(--text-xl);
+  }
+
+  .article-body :global(ul) { padding-left: 1.25rem; }
+
+  .article-body :global(a) {
+    color: var(--color-accent);
+    text-underline-offset: 4px;
+  }
+
+  .article-body :global(blockquote) {
+    margin: 2.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--color-line);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .article-body :global(blockquote p) { margin: 0; }
+</style>

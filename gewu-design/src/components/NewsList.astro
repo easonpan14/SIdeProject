@@ -1,0 +1,73 @@
+---
+// 消息列表：消息頁與首頁共用
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+import { formatDate } from '../lib/content';
+
+interface Props {
+  items: CollectionEntry<'news'>[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="news-list">
+  {items.map((item) => (
+    <li>
+      <a href={url(`news/${item.id}/`)} class="news-item">
+        <time datetime={item.data.date.toISOString().slice(0, 10)}>{formatDate(item.data.date)}</time>
+        <span class="news-tag">{item.data.tag}</span>
+        <span class="news-title">{item.data.title}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .news-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-ink);
+  }
+
+  .news-item {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 0.25rem 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+    text-decoration: none;
+  }
+
+  time {
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+
+  .news-tag {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .news-title {
+    grid-column: 1 / -1;
+    font-weight: 500;
+  }
+
+  .news-item:hover .news-title {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  @media (min-width: 768px) {
+    .news-item {
+      grid-template-columns: 7rem 5rem 1fr;
+      align-items: baseline;
+    }
+
+    .news-title { grid-column: auto; }
+  }
+</style>

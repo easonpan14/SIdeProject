@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import about from '../data/about.json';
+
+const lead = '格物設計成立於 2018 年，相信好的設計來自對事物本質的理解。';
+---
+
+<BaseLayout title="關於我們" description={lead}>
+  <PageHeader eyebrow="About" title="關於我們" lead={lead} />
+
+  <!-- 品牌故事 -->
+  <section class="section">
+    <div class="container two-col">
+      <h2 class="section-title">我們的故事</h2>
+      <div class="story">
+        {about.story.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 理念 -->
+  <section class="section section-alt">
+    <div class="container">
+      <span class="eyebrow">Values</span>
+      <h2 class="section-title">工作理念</h2>
+      <div class="value-grid">
+        {about.values.map((value) => (
+          <div class="value">
+            <h3>{value.title}</h3>
+            <p>{value.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 團隊：沒有照片時用姓氏當頭像 -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Team</span>
+      <h2 class="section-title">團隊成員</h2>
+      <ul class="team-grid">
+        {about.team.map((member) => (
+          <li class="member">
+            <span class="avatar" aria-hidden="true">{member.name.charAt(0)}</span>
+            <h3>{member.name}</h3>
+            <p class="role">{member.role}</p>
+            <p>{member.bio}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="note">＊團隊成員為作品展示用之虛構人物</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <span class="eyebrow">Process</span>
+      <h2 class="section-title">合作流程</h2>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .two-col {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .story p { font-size: var(--text-lg); }
+
+  .value-grid,
+  .team-grid {
+    display: grid;
+    gap: 2rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .value {
+    padding: 2rem;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-bg);
+  }
+
+  .value h3 { font-size: var(--text-lg); }
+
+  .value p,
+  .member p:last-child {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-bg);
+    background: var(--color-ink);
+  }
+
+  .member h3 {
+    margin-bottom: 0.25rem;
+    font-size: var(--text-lg);
+  }
+
+  .role {
+    margin-bottom: 0.75rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .note {
+    margin-top: 2rem;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 768px) {
+    .two-col { grid-template-columns: 1fr 2fr; }
+    .value-grid,
+    .team-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

@@ -1,0 +1,6 @@
+# 套件（npm install 會重新下載，不上傳）
+node_modules/
+# 建置輸出（GitHub Actions 會重新建置）
+dist/
+# Astro 自動產生的型別檔
+.astro/

@@ -1,0 +1,26 @@
+---
+// 內頁頂部的標題區：小標 + 大標題 + 說明
+interface Props {
+  eyebrow: string;  // 英文小標，例如 ABOUT
+  title: string;
+  lead?: string;
+}
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="container">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1 class="page-title">{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-block: clamp(4rem, 12vw, 8rem) clamp(2rem, 6vw, 4rem);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .page-title { font-size: var(--text-display); }
+</style>

@@ -1,0 +1,72 @@
+---
+// 作品卡片：列表頁與首頁精選共用
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+interface Props {
+  work: CollectionEntry<'works'>;
+  priority?: boolean; // 首屏可見的圖片才設 true，其他延後載入
+}
+const { work, priority = false } = Astro.props;
+const { title, client, category, cover, coverAlt } = work.data;
+---
+
+<article class="work-card" data-category={category}>
+  <a href={url(`works/${work.id}/`)} class="work-link">
+    <div class="work-image">
+      <!-- Astro 會產生 480 / 800 / 1200 三種寬度的 WebP，瀏覽器依 sizes 挑最合適的 -->
+      <Image
+        src={cover}
+        alt={coverAlt}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+        priority={priority}
+      />
+    </div>
+    <p class="work-meta">{category} · {client}</p>
+    <h3 class="work-title">{title}</h3>
+  </a>
+</article>
+
+<style>
+  .work-link {
+    display: block;
+    text-decoration: none;
+  }
+
+  .work-image {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    background: var(--color-line);
+  }
+
+  .work-image :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .work-link:hover :global(img),
+  .work-link:focus-visible :global(img) {
+    transform: scale(1.04);
+  }
+
+  .work-meta {
+    margin-bottom: 0.25rem;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .work-title {
+    font-size: var(--text-lg);
+  }
+
+  .work-link:hover .work-title {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 5px;
+  }
+</style>

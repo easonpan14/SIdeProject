@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Side Projects 作品集｜easonpan14</title>
+  <meta name="description" content="網頁開發練習作品集：一頁式形象網站、多頁式網站與內容管理後台。">
+  <style>
+    :root {
+      --ink: #1f1f1d;
+      --muted: #5c5a55;
+      --line: #dedad2;
+      --bg: #faf9f6;
+      --accent: #2f5d8a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    main {
+      width: min(100% - 2.5rem, 960px);
+      margin-inline: auto;
+      padding-block: clamp(3rem, 10vw, 6rem);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.2;
+    }
+
+    .intro {
+      margin: 0 0 3rem;
+      color: var(--muted);
+    }
+
+    .projects {
+      display: grid;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .project {
+      padding: 1.75rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .project-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .project h2 {
+      margin: 0.25rem 0 0.5rem;
+      font-size: 1.35rem;
+    }
+
+    .project p { margin: 0 0 1rem; color: var(--muted); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #eef2f6;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .links a {
+      font-weight: 700;
+      color: var(--accent);
+      text-underline-offset: 4px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    footer {
+      margin-top: 4rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 768px) {
+      .projects { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Side Projects 作品集</h1>
+    <p class="intro">網頁開發練習作品。每個作品都是完整交付：設計、響應式、無障礙、SEO、效能與上線。</p>
+
+    <ul class="projects">
+      <li class="project">
+        <span class="project-num">#1</span>
+        <h2>山嵐咖啡｜一頁式品牌形象網站</h2>
+        <p>虛構台中老宅咖啡館。線上預約表單、相簿燈箱、捲動互動，Lighthouse 99 / 100 / 100 / 100。</p>
+        <ul class="tags" aria-label="使用技術">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Formspree</li>
+        </ul>
+        <div class="links">
+          <a href="shanlan-coffee/">開啟網站</a>
+          <a href="https://github.com/easonpan14/SIdeProject/tree/main/shanlan-coffee">原始碼與說明</a>
+        </div>
+      </li>
+
+      <li class="project">
+        <span class="project-num">#2</span>
+        <h2>格物設計｜多頁式工作室網站</h2>
+        <p>虛構品牌與空間設計工作室。作品集、最新消息、專案詢問表單，內容可由客戶在後台自行編輯。</p>
+        <ul class="tags" aria-label="使用技術">
+          <li>Astro</li><li>TypeScript</li><li>Markdown</li><li>GitHub Actions</li>
+        </ul>
+        <div class="links">
+          <a href="gewu-design/">開啟網站</a>
+          <a href="https://github.com/easonpan14/SIdeProject/tree/main/gewu-design">原始碼與說明</a>
+        </div>
+      </li>
+    </ul>
+
+    <footer>
+      <p>所有作品中的品牌、人物與案例皆為虛構，僅供作品展示。</p>
+    </footer>
+  </main>
+</body>
+</html>

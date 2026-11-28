@@ -1,0 +1,181 @@
+---
+// 作品內頁：[id] 是動態路由，每個作品檔案會產生一頁
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getWorks, formatDate } from '../../lib/content';
+import { url } from '../../lib/url';
+
+// 建置時告訴 Astro 要產生哪些頁面，並把上一件、下一件作品一起傳進來
+export async function getStaticPaths() {
+  const works = await getWorks();
+  return works.map((work, index) => ({
+    params: { id: work.id },
+    props: {
+      work,
+      prev: works[index - 1] ?? null, // 較新的一件
+      next: works[index + 1] ?? null, // 較舊的一件
+    },
+  }));
+}
+
+const { work, prev, next } = Astro.props;
+const { title, client, category, date, summary, cover, coverAlt, gallery } = work.data;
+const { Content } = await render(work); // 把 Markdown 內文轉成 HTML
+---
+
+<BaseLayout title={title} description={summary} image={cover.src.replace(import.meta.env.BASE_URL, '')}>
+  <article>
+    <header class="work-header container">
+      <a href={url('works/')} class="back-link"><span aria-hidden="true">←</span> 所有作品</a>
+      <h1 class="work-title">{title}</h1>
+      <p class="lead">{summary}</p>
+
+      <dl class="work-facts">
+        <div><dt>客戶</dt><dd>{client}</dd></div>
+        <div><dt>類別</dt><dd>{category}</dd></div>
+        <div><dt>完成</dt><dd><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></dd></div>
+      </dl>
+    </header>
+
+    <div class="container">
+      <Image src={cover} alt={coverAlt} widths={[800, 1200, 1600]} sizes="(min-width: 1200px) 1200px, 100vw" priority class="work-cover" />
+    </div>
+
+    <div class="container work-body">
+      <Content />
+    </div>
+
+    {gallery.length > 0 && (
+      <div class="container work-gallery">
+        {gallery.map((item) => (
+          <Image src={item.image} alt={item.alt} widths={[800, 1200, 1600]} sizes="(min-width: 1200px) 1200px, 100vw" />
+        ))}
+      </div>
+    )}
+
+    <nav class="container work-pager" aria-label="其他作品">
+      {prev ? (
+        <a href={url(`works/${prev.id}/`)} class="pager-link">
+          <span class="pager-label">上一件</span>
+          <span>{prev.data.title}</span>
+        </a>
+      ) : <span />}
+      {next && (
+        <a href={url(`works/${next.id}/`)} class="pager-link pager-next">
+          <span class="pager-label">下一件</span>
+          <span>{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  </article>
+
+  <CtaBand title="想做類似的專案嗎？" />
+</BaseLayout>
+
+<style>
+  .work-header {
+    padding-block: clamp(3rem, 8vw, 6rem) 2.5rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .back-link:hover { color: var(--color-accent); }
+
+  .work-title { font-size: var(--text-2xl); }
+
+  .work-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .work-facts dt {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .work-facts dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  :global(.work-cover),
+  .work-gallery :global(img) {
+    width: 100%;
+    max-height: 80vh;
+    object-fit: cover;
+  }
+
+  /* 內文：Markdown 轉出來的 h2、ul、blockquote 要用 :global 才套得到樣式 */
+  .work-body {
+    max-width: 720px;
+    padding-block: clamp(3rem, 8vw, 5rem);
+  }
+
+  .work-body :global(h2) {
+    margin-top: 2.5rem;
+    font-size: var(--text-xl);
+  }
+
+  .work-body :global(h2:first-child) { margin-top: 0; }
+
+  .work-body :global(ul) { padding-left: 1.25rem; }
+
+  .work-body :global(li) { margin-bottom: 0.5rem; }
+
+  .work-body :global(blockquote) {
+    margin: 2.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--color-line);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .work-body :global(blockquote p) { margin: 0; }
+
+  .work-gallery {
+    display: grid;
+    gap: 1.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .work-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 2rem 4rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .pager-link {
+    display: grid;
+    max-width: 45%;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .pager-next { text-align: right; }
+
+  .pager-label {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+
+  .pager-link:hover span:last-child {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 5px;
+  }
+</style>

@@ -1,0 +1,15 @@
+{
+  "name": "格物設計",
+  "nameEn": "Gewu Design",
+  "tagline": "為品牌與空間，找到剛好的樣子。",
+  "description": "格物設計是位於台北的小型設計工作室，提供品牌識別、包裝與商業空間設計。（虛構品牌，作品展示用）",
+  "email": "hello@example.com",
+  "phone": "02-0000-0000（示意）",
+  "address": "台北市大同區（虛構地址，作品展示用）",
+  "hours": "週一至週五 10:00 – 18:00",
+  "social": {
+    "instagram": "https://www.instagram.com/",
+    "behance": "https://www.behance.net/"
+  },
+  "formEndpoint": "https://formspree.io/f/YOUR_FORM_ID"
+}
