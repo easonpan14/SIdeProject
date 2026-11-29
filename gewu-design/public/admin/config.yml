@@ -13,8 +13,11 @@ backend:
   branch: main
   # 網站放在 repo 的 gewu-design/ 資料夾，底下所有路徑都從這裡開始算
   root_dir: gewu-design
-  # 階段 5 先用 token 登入；階段 6 架好 Cloudflare Worker 後再加上 GitHub 帳號登入
-  auth_methods: [token]
+  # 「用 GitHub 帳號登入」時，由這支 Cloudflare Worker（sveltia-cms-auth）跟 GitHub 交換登入憑證
+  # Worker 的 GitHub App 密鑰存在 Cloudflare 的環境變數，不會出現在網站或 repo 裡
+  base_url: https://sveltia-cms-auth.eason-pan14.workers.dev
+  # 兩種登入方式都保留：一般用 GitHub 帳號；Worker 有問題時可以改用 token
+  auth_methods: [oauth, token]
   commit_messages:
     create: 'content: create {{collection}} "{{slug}}"'
     update: 'content: update {{collection}} "{{slug}}"'
