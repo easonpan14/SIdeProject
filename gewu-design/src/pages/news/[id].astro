@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getNews, formatDate } from '../../lib/content';
 import { url } from '../../lib/url';
+import { absUrl, organization, breadcrumb, graph } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const news = await getNews();
@@ -12,9 +13,27 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const { title, date, summary, tag } = item.data;
 const { Content } = await render(item);
+
+const jsonLd = graph(
+  {
+    '@type': 'NewsArticle',
+    headline: title,
+    description: summary,
+    datePublished: date.toISOString().slice(0, 10),
+    image: absUrl('og-default.jpg'),
+    url: absUrl(`news/${item.id}/`),
+    author: { '@id': organization()['@id'] },
+    publisher: { '@id': organization()['@id'] },
+  },
+  breadcrumb([
+    { name: '首頁', path: '' },
+    { name: '最新消息', path: 'news/' },
+    { name: title, path: `news/${item.id}/` },
+  ]),
+);
 ---
 
-<BaseLayout title={title} description={summary}>
+<BaseLayout title={title} description={summary} type="article" jsonLd={jsonLd}>
   <article class="container article">
     <a href={url('news/')} class="back-link"><span aria-hidden="true">←</span> 所有消息</a>
     <p class="article-meta">

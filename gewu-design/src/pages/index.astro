@@ -8,13 +8,30 @@ import WorkCard from '../components/WorkCard.astro';
 import NewsList from '../components/NewsList.astro';
 import { getWorks, getNews } from '../lib/content';
 import { url } from '../lib/url';
+import { absUrl, organization, graph } from '../lib/seo';
 
 // 精選作品：勾選 featured 的作品取最新 3 件；最新消息取 3 則
 const featuredWorks = (await getWorks()).filter((w) => w.data.featured).slice(0, 3);
 const latestNews = (await getNews()).slice(0, 3);
+
+// 結構化資料：網站與工作室的基本資料，以及提供的服務
+const jsonLd = graph(
+  { '@type': 'WebSite', name: `${site.name} ${site.nameEn}`, url: absUrl(), inLanguage: 'zh-Hant-TW' },
+  {
+    ...organization(),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: '服務項目',
+      itemListElement: services.items.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: item.title, description: item.summary, url: absUrl(`services/#${item.id}`) },
+      })),
+    },
+  },
+);
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={jsonLd}>
   <!-- 首屏 -->
   <section class="hero">
     <div class="container">

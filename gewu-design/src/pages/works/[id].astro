@@ -1,11 +1,12 @@
 ---
 // 作品內頁：[id] 是動態路由，每個作品檔案會產生一頁
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { getWorks, formatDate } from '../../lib/content';
 import { url } from '../../lib/url';
+import { absUrl, organization, breadcrumb, graph } from '../../lib/seo';
 
 // 建置時告訴 Astro 要產生哪些頁面，並把上一件、下一件作品一起傳進來
 export async function getStaticPaths() {
@@ -23,9 +24,30 @@ export async function getStaticPaths() {
 const { work, prev, next } = Astro.props;
 const { title, client, category, date, summary, cover, coverAlt, gallery } = work.data;
 const { Content } = await render(work); // 把 Markdown 內文轉成 HTML
+
+// 分享縮圖：把封面裁成社群平台建議的 1200 × 630
+const ogImage = await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+const jsonLd = graph(
+  {
+    '@type': 'CreativeWork',
+    name: title,
+    description: summary,
+    image: absUrl(ogImage.src),
+    dateCreated: date.toISOString().slice(0, 10),
+    genre: category,
+    url: absUrl(`works/${work.id}/`),
+    creator: { '@id': organization()['@id'] },
+  },
+  breadcrumb([
+    { name: '首頁', path: '' },
+    { name: '作品', path: 'works/' },
+    { name: title, path: `works/${work.id}/` },
+  ]),
+);
 ---
 
-<BaseLayout title={title} description={summary} image={cover.src.replace(import.meta.env.BASE_URL, '')}>
+<BaseLayout title={title} description={summary} image={ogImage.src} type="article" jsonLd={jsonLd}>
   <article>
     <header class="work-header container">
       <a href={url('works/')} class="back-link"><span aria-hidden="true">←</span> 所有作品</a>

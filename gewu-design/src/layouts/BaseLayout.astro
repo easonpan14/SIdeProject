@@ -13,15 +13,23 @@ import { url } from '../lib/url';
 interface Props {
   title?: string;        // 頁面標題，不填就只顯示網站名稱
   description?: string;  // 搜尋結果與分享時的說明文字
-  image?: string;        // 分享縮圖（站內路徑），不填用預設
+  image?: string;        // 分享縮圖：站內路徑（og-default.jpg）或以 / 開頭的完整路徑，不填用預設
+  type?: 'website' | 'article'; // 作品、消息內頁用 article
+  jsonLd?: object | object[];   // 結構化資料，讓 Google 看懂這頁在講什麼
 }
 
-const { title, description = site.description, image = 'og-default.jpg' } = Astro.props;
+const {
+  title,
+  description = site.description,
+  image = 'og-default.jpg',
+  type = 'website',
+  jsonLd,
+} = Astro.props;
 
 const fullTitle = title ? `${title}｜${site.name} ${site.nameEn}` : `${site.name} ${site.nameEn}｜${site.tagline}`;
 // 這一頁的完整網址，例如 https://easonpan14.github.io/SIdeProject/gewu-design/about/
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(url(image), Astro.site).href;
+const ogImage = new URL(image.startsWith('/') ? image : url(image), Astro.site).href;
 ---
 
 <!DOCTYPE html>
@@ -35,13 +43,17 @@ const ogImage = new URL(url(image), Astro.site).href;
   <link rel="icon" href={url('favicon.svg')} type="image/svg+xml">
   <meta name="theme-color" content="#1c1c1a">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content={type}>
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content={`${site.name} ${site.nameEn}`}>
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="sitemap" href={url('sitemap.xml')}>
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
   <!-- 讓各頁面可以額外插入 <head> 內容，例如結構化資料 -->
   <slot name="head" />
