@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 後台不需要被搜尋引擎收錄 -->
+  <meta name="robots" content="noindex">
+  <title>格物設計｜內容管理後台</title>
+</head>
+<body>
+  <!--
+    Sveltia CMS：整個後台就是這一支程式，不需要自己架伺服器。
+    它會讀取同一個資料夾裡的 config.yml，決定有哪些內容可以編輯。
+    客戶按下「發布」時，它會直接把修改 commit 到 GitHub，
+    接著 GitHub Actions 自動重新建置並部署網站。
+  -->
+  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+</body>
+</html>

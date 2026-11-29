@@ -1,5 +1,6 @@
 ---
 title: 工作室搬家了
+urlName: new-studio
 date: 2026-05-12
 summary: 工作室搬到大稻埕一棟老街屋的二樓，空間更大，也有了打樣與材質收藏的角落。
 tag: 工作室

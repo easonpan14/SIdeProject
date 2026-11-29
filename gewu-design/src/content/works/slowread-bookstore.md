@@ -1,5 +1,6 @@
 ---
 title: 慢讀書店 空間改造
+urlName: slowread-bookstore
 client: 慢讀書店
 category: 空間設計
 date: 2026-03-10

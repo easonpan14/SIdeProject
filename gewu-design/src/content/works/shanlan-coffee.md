@@ -1,5 +1,6 @@
 ---
 title: 山嵐咖啡 品牌識別
+urlName: shanlan-coffee
 client: 山嵐咖啡
 category: 品牌識別
 date: 2026-09-15

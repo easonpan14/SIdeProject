@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS 後台設定
+# 後台網址：https://easonpan14.github.io/SIdeProject/gewu-design/admin/
+# 文件：https://sveltiacms.app/en/docs
+#
+# 這個檔案決定後台「能編輯哪些內容、每個欄位長什麼樣子」。
+# 欄位必須和 src/content.config.ts 的規則一致，否則建置會失敗、網站不會更新。
+
+backend:
+  name: github
+  repo: easonpan14/SIdeProject
+  branch: main
+  # 網站放在 repo 的 gewu-design/ 資料夾，底下所有路徑都從這裡開始算
+  root_dir: gewu-design
+  # 階段 5 先用 token 登入；階段 6 架好 Cloudflare Worker 後再加上 GitHub 帳號登入
+  auth_methods: [token]
+  commit_messages:
+    create: 'content: create {{collection}} "{{slug}}"'
+    update: 'content: update {{collection}} "{{slug}}"'
+    delete: 'content: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'content: upload "{{path}}"'
+    deleteMedia: 'content: delete "{{path}}"'
+
+app_title: 格物設計 內容管理
+site_url: https://easonpan14.github.io
+display_url: https://easonpan14.github.io/SIdeProject/gewu-design/
+logo:
+  src: /SIdeProject/gewu-design/favicon.svg
+
+# 全站預設圖片位置（作品集合另外指定自己的資料夾）
+media_folder: /public/uploads
+public_folder: /uploads
+
+collections:
+  # ───────── 作品 ─────────
+  - name: works
+    label: 作品
+    label_singular: 作品
+    description: 作品集頁面的案例。勾選「草稿」的作品不會出現在網站上。
+    folder: src/content/works
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    # 檔名＝網址，例如 urlName 填 wufeng-tea → works/wufeng-tea/
+    slug: '{{fields.urlName}}'
+    preview_path: /SIdeProject/gewu-design/works/{{filename}}/
+    # 照片存到 src/content/works/images/，Markdown 裡寫成 ./images/檔名
+    # Astro 會在建置時自動壓縮、轉成 WebP
+    media_folder: /src/content/works/images
+    public_folder: ./images
+    sortable_fields: [date, title]
+    summary: '{{date | date("YYYY.MM.DD")}}｜{{title}}'
+    fields:
+      - { name: title, label: 作品名稱, widget: string }
+      - name: urlName
+        label: 網址代稱
+        widget: string
+        hint: 只能用小寫英文、數字和「-」，例如 wufeng-tea。決定作品的網址，建立後請不要修改。
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '只能用小寫英文、數字和「-」']
+      - { name: client, label: 客戶名稱, widget: string }
+      - name: category
+        label: 分類
+        widget: select
+        options: [品牌識別, 包裝設計, 空間設計]
+      - { name: date, label: 完成日期, widget: datetime, type: date }
+      - name: summary
+        label: 一句話介紹
+        widget: text
+        hint: 顯示在作品列表與首頁，建議 40 字以內。
+      - { name: cover, label: 封面照片, widget: image }
+      - name: coverAlt
+        label: 封面照片說明
+        widget: string
+        hint: 描述照片內容，給看不到圖片的使用者與搜尋引擎。例如「白色豆袋裡裝滿咖啡豆」。
+      - name: gallery
+        label: 更多照片
+        label_singular: 照片
+        widget: list
+        required: false
+        summary: '{{alt}}'
+        fields:
+          - { name: image, label: 照片, widget: image }
+          - { name: alt, label: 照片說明, widget: string }
+      - { name: featured, label: 放在首頁精選, widget: boolean, default: false, required: false }
+      - { name: draft, label: 草稿（不公開）, widget: boolean, default: false, required: false }
+      - { name: body, label: 內文, widget: richtext }
+
+  # ───────── 最新消息 ─────────
+  - name: news
+    label: 最新消息
+    label_singular: 消息
+    description: 工作室的公告與活動。勾選「草稿」的消息不會出現在網站上。
+    folder: src/content/news
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    # 檔名自動加上年月，例如 2026-12-year-end-party
+    slug: '{{year}}-{{month}}-{{fields.urlName}}'
+    preview_path: /SIdeProject/gewu-design/news/{{filename}}/
+    sortable_fields: [date, title]
+    summary: '{{date | date("YYYY.MM.DD")}}｜{{title}}'
+    fields:
+      - { name: title, label: 標題, widget: string }
+      - name: urlName
+        label: 網址代稱
+        widget: string
+        hint: 只能用小寫英文、數字和「-」，例如 year-end-party。網址會自動加上年月。建立後請不要修改。
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '只能用小寫英文、數字和「-」']
+      - { name: date, label: 日期, widget: datetime, type: date }
+      - name: summary
+        label: 摘要
+        widget: text
+        hint: 顯示在消息列表，建議 50 字以內。
+      - name: tag
+        label: 分類
+        widget: select
+        options: [工作室, 得獎, 活動, 徵才]
+      - { name: draft, label: 草稿（不公開）, widget: boolean, default: false, required: false }
+      - { name: body, label: 內文, widget: richtext }
+
+  # ───────── 網站設定（JSON 資料檔） ─────────
+  - name: settings
+    label: 網站資料
+    description: 聯絡資訊、服務項目與關於我們。
+    format: json
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: 基本資料與聯絡資訊
+        file: src/data/site.json
+        fields:
+          - { name: name, label: 中文名稱, widget: string }
+          - { name: nameEn, label: 英文名稱, widget: string }
+          - { name: tagline, label: 標語, widget: string }
+          - name: description
+            label: 網站介紹
+            widget: text
+            hint: 顯示在搜尋結果與分享預覽，建議 80 字以內。
+          - { name: email, label: Email, widget: string }
+          - { name: phone, label: 電話, widget: string }
+          - { name: address, label: 地址, widget: string }
+          - { name: hours, label: 營業時間, widget: string }
+          - name: social
+            label: 社群連結
+            widget: object
+            fields:
+              - { name: instagram, label: Instagram 網址, widget: string }
+              - { name: behance, label: Behance 網址, widget: string }
+          - name: formEndpoint
+            label: 聯絡表單送出網址（Formspree）
+            widget: string
+            hint: 由網站維護人員設定，一般不需要修改。
+
+      - name: services
+        label: 服務項目
+        file: src/data/services.json
+        fields:
+          - name: items
+            label: 服務
+            label_singular: 服務
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - name: id
+                label: 代稱
+                widget: string
+                hint: 小寫英文，用在網址錨點，例如 services/#branding。已有的請不要修改。
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', '只能用小寫英文、數字和「-」']
+              - { name: title, label: 服務名稱, widget: string }
+              - { name: titleEn, label: 英文名稱, widget: string }
+              - { name: summary, label: 介紹, widget: text }
+              - name: deliverables
+                label: 交付內容
+                label_singular: 項目
+                widget: list
+                field: { name: item, label: 項目, widget: string }
+              - { name: duration, label: 時程, widget: string }
+              - { name: priceFrom, label: 起始價格, widget: string }
+
+      - name: about
+        label: 關於我們
+        file: src/data/about.json
+        fields:
+          - name: story
+            label: 品牌故事
+            label_singular: 段落
+            widget: list
+            field: { name: paragraph, label: 段落, widget: text }
+          - name: values
+            label: 核心價值
+            label_singular: 價值
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: 標題, widget: string }
+              - { name: text, label: 說明, widget: text }
+          - name: team
+            label: 團隊成員
+            label_singular: 成員
+            widget: list
+            summary: '{{name}}｜{{role}}'
+            fields:
+              - { name: name, label: 姓名, widget: string }
+              - { name: role, label: 職稱, widget: string }
+              - { name: bio, label: 簡介, widget: text }
+          - name: process
+            label: 合作流程
+            label_singular: 步驟
+            widget: list
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: 步驟名稱, widget: string }
+              - { name: text, label: 說明, widget: text }

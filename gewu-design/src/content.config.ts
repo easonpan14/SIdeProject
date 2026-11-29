@@ -15,6 +15,7 @@ const works = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      urlName: z.string().optional(),      // 後台用來決定檔名（網址），網站本身不讀
       client: z.string(),
       category: z.enum(workCategories),
       date: z.coerce.date(),               // 完成日期，用來排序
@@ -33,6 +34,7 @@ const news = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/news' }),
   schema: z.object({
     title: z.string(),
+    urlName: z.string().optional(),        // 後台用來決定檔名（網址），網站本身不讀
     date: z.coerce.date(),
     summary: z.string(),
     tag: z.enum(['工作室', '得獎', '活動', '徵才']),

@@ -1,5 +1,6 @@
 ---
 title: 12 月工作室開放日：來大稻埕喝杯茶
+urlName: studio-open-day
 date: 2026-11-20
 summary: 12 月 13 日（六）下午開放工作室，分享近期作品與包裝打樣，歡迎直接來坐坐。
 tag: 活動
