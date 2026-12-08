@@ -1,0 +1,12 @@
+{
+  "name": "yuewang-volleyball",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test:db": "node supabase/tests/run.mjs supabase/migrations/*.sql supabase/seed.sql supabase/tests/setup.sql supabase/tests/*.test.sql"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}
